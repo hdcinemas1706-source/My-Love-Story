@@ -1,0 +1,653 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>My Love Story</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500;1,600&family=Great+Vibes&family=Nunito:wght@500;700&display=swap">
+<style>
+/* Layout: one centred column. Each story is a card that fades in; the proposal plays on a full-screen dark curtain first. */
+:root{
+  color-scheme:dark;
+  --bg:#1d0c17; --card:#2f1626; --card-2:#3b1d30; --line:#5d3249;
+  --ink:#fff1ea; --muted:#d7b7c1; --rose:#f4a9b6; --gold:#f3c978; --ruby:#c2203f; --on-gold:#2a1218;
+  --display:'Cormorant Garamond',Georgia,'Times New Roman',serif;
+  --script:'Great Vibes','Brush Script MT',cursive;
+  --body:'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box}
+body{
+  background:var(--bg);color:var(--ink);
+  font:500 16px/1.6 var(--body);
+  padding-block:16px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  -webkit-tap-highlight-color:transparent;
+}
+.app{max-width:640px;margin:0 auto;display:grid;gap:14px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.brand{font:600 22px/1 var(--display);color:var(--rose);letter-spacing:.02em}
+.top-r{display:flex;align-items:center;gap:10px}
+.stepper{display:flex;gap:6px;list-style:none;margin:0;padding:0}
+.step{font:700 10px/1 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);padding:7px 9px;border-radius:99px}
+.step.on{background:var(--gold);color:var(--on-gold);border-color:var(--gold)}
+.step.done{border-color:var(--gold);color:var(--gold)}
+.chip{font:700 11px/1 var(--body);background:transparent;color:var(--muted);border:1px solid var(--line);padding:8px 11px;border-radius:99px;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+.screen{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;display:grid;gap:16px;min-width:0}
+.screen.in{animation:fadeIn .7s ease both}
+.screen.out{opacity:0;transition:opacity .4s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.pop{animation:fadeIn .5s ease both}
+.eyebrow{margin:0;font:700 11px/1.4 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--rose)}
+h2{font:600 32px/1.12 var(--display);margin:6px 0 0;text-wrap:balance}
+h3{font:600 24px/1.2 var(--display);margin:0;text-wrap:balance}
+.muted{color:var(--muted);margin:0}
+.title-big{font:400 clamp(46px,13vw,64px)/1.05 var(--script);color:var(--rose);text-align:center;margin:0}
+
+.btn{font:700 15px/1 var(--body);padding:15px 24px;border-radius:99px;border:0;cursor:pointer;color:var(--ink)}
+.btn:active{transform:translateY(1px)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn-gold{background:linear-gradient(135deg,#f9d98e,#f2a9a0);color:var(--on-gold);box-shadow:0 8px 22px rgba(242,169,160,.22)}
+.btn-line{background:transparent;border:1.5px solid var(--line)}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+
+/* Intro */
+.intro-art{max-width:300px;width:100%;margin:0 auto}
+.intro-art svg,.scene-card svg,.tsvg,#stageArt svg{display:block;width:100%;height:auto}
+.letter{background:var(--card-2);border:1px solid var(--line);border-radius:16px;padding:20px;display:grid;gap:10px;min-height:300px;align-content:start}
+.ln{margin:0;font-size:18px;opacity:0;transform:translateY(6px);transition:opacity .9s ease,transform .9s ease}
+.ln.on{opacity:1;transform:none}
+.ln.hi{font:600 30px/1.1 var(--display);color:var(--rose)}
+.ln.q{color:var(--gold);font-weight:700}
+.fl{animation:flt 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes flt{50%{transform:translateY(-6px)}}
+.spark{animation:tw 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes tw{50%{transform:scale(.4);opacity:.4}}
+
+/* Story 1 */
+.tl{display:flex;gap:4px}
+.tl span{flex:1;text-align:center;font:700 10px/1 var(--body);color:var(--muted);font-variant-numeric:tabular-nums}
+.tl span::before{content:"";display:block;height:6px;border-radius:3px;background:var(--line);margin-bottom:6px;transition:background .5s}
+.tl span.on{color:var(--gold)}
+.tl span.on::before{background:var(--gold)}
+.scene-card{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.badge{position:absolute;top:10px;left:10px;background:rgba(29,12,23,.82);color:var(--gold);font:700 11px/1 var(--body);letter-spacing:.1em;text-transform:uppercase;padding:7px 10px;border-radius:99px}
+.te{font:500 18px/1.5 var(--body);margin:6px 0 0}
+.en{margin:2px 0 0;color:var(--muted);font-size:14px}
+.meter{display:grid;gap:8px}
+.mrow{display:flex;justify-content:space-between;align-items:baseline;font:700 12px/1 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.mrow .num{font:600 40px/1 var(--display);color:var(--gold);letter-spacing:0;font-variant-numeric:tabular-nums}
+.mbar{height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.mbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--rose),var(--gold));transition:width .6s ease}
+.opts{display:grid;gap:10px;margin-top:12px}
+.opt{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px;border-radius:14px;background:var(--card-2);border:1.5px solid var(--line);color:var(--ink);font:700 16px/1.3 var(--body);text-align:left;cursor:pointer}
+.opt b{color:var(--gold);font-variant-numeric:tabular-nums}
+.opt.sel{border-color:var(--gold);background:#4a2438}
+
+/* Story 2 */
+.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:12px}
+.tcard{padding:0;border-radius:16px;overflow:hidden;border:2px solid var(--line);background:var(--card-2);color:var(--ink);text-align:left;cursor:pointer;font:inherit}
+.tcard[aria-pressed="true"]{border-color:var(--gold);box-shadow:0 0 0 3px rgba(243,201,120,.25)}
+.tbody{padding:12px 14px 14px;display:grid;gap:4px}
+.tbody strong{font:600 22px/1.1 var(--display)}
+.tbody span{color:var(--muted);font-size:14px;line-height:1.4}
+.dots{display:flex;gap:6px;margin-top:6px}
+.dots i{width:14px;height:14px;border-radius:50%;border:1px solid rgba(255,255,255,.35)}
+
+/* Story 3 */
+.curtain{position:fixed;inset:0;z-index:30;background:#07030a;display:grid;place-items:center;opacity:0;transition:opacity .9s ease;
+  padding:24px max(24px,env(safe-area-inset-right,0px)) 24px max(24px,env(safe-area-inset-left,0px))}
+.curtain.on{opacity:1}
+.cur-inner{max-width:520px;opacity:0;transition:opacity 1.1s ease;text-align:center}
+.cur-inner.on{opacity:1}
+.cur-en{font:italic 600 clamp(30px,8vw,42px)/1.2 var(--display);margin:0;text-wrap:balance}
+.cur-te{font:500 18px/1.5 var(--body);color:var(--rose);margin:14px 0 0}
+.stage{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);aspect-ratio:6/5;background:#000;opacity:0;transition:opacity 1.4s ease}
+.stage.on{opacity:1}
+.petals{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.petals i{position:absolute;top:-8%;border-radius:70% 0 70% 0;opacity:.9;animation:fall linear infinite}
+@keyframes fall{from{top:-8%;transform:translateX(0) rotate(0)}to{top:108%;transform:translateX(46px) rotate(360deg)}}
+.proposal{text-align:center;display:grid;gap:12px;justify-items:center;min-height:210px;align-content:start}
+.pre{margin:0;font:italic 500 24px/1.2 var(--display);color:var(--rose);opacity:0;transition:opacity 1s ease}
+.pre.on{opacity:1}
+.q-title{font:400 clamp(46px,13vw,70px)/1.1 var(--script);color:var(--gold);text-shadow:0 0 26px rgba(243,201,120,.35);margin:0;min-height:1.2em}
+.q-title .w{display:inline-block;white-space:nowrap}
+.ch{display:inline-block;opacity:0;animation:drop .8s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes drop{from{opacity:0;transform:translateY(-28px) scale(1.35);filter:blur(5px)}to{opacity:1;transform:none;filter:none}}
+.actions{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:center;opacity:0;transition:opacity 1s ease}
+.actions.on{opacity:1}
+.btn-yes{font-size:18px;padding:18px 36px;background:linear-gradient(135deg,#f9d98e,#f2a9a0);color:var(--on-gold);transition:transform .3s ease;animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{0%,100%{box-shadow:0 6px 18px rgba(242,169,160,.25)}50%{box-shadow:0 6px 34px rgba(243,201,120,.6)}}
+.btn-no{font-size:16px;padding:16px 26px;background:transparent;border:1.5px solid var(--line);transition:transform .3s ease}
+.nomsg{margin:0;min-height:1.6em;color:var(--rose)}
+.yescard{text-align:center;display:grid;gap:12px;justify-items:center;animation:fadeIn 1s ease both}
+.yescard .title-big{color:var(--gold)}
+.yescard p{margin:0;max-width:46ch}
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:25}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .ch{opacity:1!important}
+  .petals{display:none}
+}
+</style>
+
+<main class="app">
+  <header class="top">
+    <span class="brand">My Love Story</span>
+    <div class="top-r">
+      <ol class="stepper" id="stepper" hidden>
+        <li class="step" data-n="1">Journey</li>
+        <li class="step" data-n="2">Wedding</li>
+        <li class="step" data-n="3">Proposal</li>
+      </ol>
+      <button class="chip" id="snd" type="button" aria-pressed="false">Sound on</button>
+    </div>
+  </header>
+
+  <section class="screen" id="s-intro">
+    <h1 class="title-big">My Love Story</h1>
+    <div class="intro-art" id="introArt"></div>
+    <div class="letter" id="letter">
+      <p class="ln hi">Hello Haasini,</p>
+      <p class="ln">Na life lo ninnu meet avvadam chala special moment.</p>
+      <p class="ln">Enni days mana journey oka different phase.</p>
+      <p class="ln">Chala emotions face chesam, badha paddam,</p>
+      <p class="ln">kalisi premaga unnam, kalisi navvukunnam.</p>
+      <p class="ln">Ee prema ila ne life long untundi anukuntunna.</p>
+      <p class="ln q">Elane natho life long untava?</p>
+      <p class="ln">Aa answer kosam, mana story ni oka sari chuddam.</p>
+    </div>
+    <div class="row">
+      <button class="btn btn-line" id="skipIntro" type="button">Show all</button>
+      <button class="btn btn-gold" id="introGo" type="button" hidden>Start our story</button>
+    </div>
+  </section>
+
+  <section class="screen" id="s-journey" hidden>
+    <div><p class="eyebrow">Story 1 of 3</p><h2>Our 10 years</h2></div>
+    <div class="tl" id="tl" aria-hidden="true"></div>
+    <div class="scene-card" id="sceneCard"><div id="sceneArt"></div><span class="badge" id="sceneYear"></span></div>
+    <div><h3 id="sceneTitle"></h3><p class="te" id="sceneTe"></p><p class="en" id="sceneEn"></p></div>
+    <button class="btn btn-gold" id="nextScene" type="button"></button>
+  </section>
+
+  <section class="screen" id="s-quiz" hidden>
+    <div><p class="eyebrow">Story 1 of 3 · Questions</p><h2>A few questions about us</h2></div>
+    <div class="meter"><div class="mrow"><span>Love meter</span><span class="num" id="mNum">0%</span></div><div class="mbar"><i id="mBar"></i></div></div>
+    <div id="qBody"><p class="eyebrow" id="qNum"></p><h3 id="qText"></h3><div class="opts" id="qOpts"></div></div>
+    <div id="qResult" hidden class="pop">
+      <h3 id="rTitle"></h3>
+      <p class="muted" id="rText" style="margin:8px 0 16px"></p>
+      <button class="btn btn-gold" id="toStory2" type="button">Continue to Story 2</button>
+    </div>
+  </section>
+
+  <section class="screen" id="s-templates" hidden>
+    <div><p class="eyebrow">Story 2 of 3</p><h2>Choose our wedding</h2><p class="muted" style="margin-top:8px">Haasini, pick the setting you love the most.</p></div>
+    <div class="tgrid" id="tgrid" role="group" aria-label="Wedding templates"></div>
+    <p class="muted" id="tMsg" aria-live="polite"></p>
+    <button class="btn btn-gold" id="tPick" type="button" disabled>Choose a wedding</button>
+  </section>
+
+  <section class="screen" id="s-finale" hidden>
+    <p class="eyebrow">Story 3 of 3</p>
+    <div class="stage" id="stage"><div id="stageArt"></div><div class="petals" id="petals"></div></div>
+    <div class="proposal" id="proposal">
+      <p class="pre" id="pre"></p>
+      <h2 class="q-title" id="qTitle" role="heading" aria-level="2" aria-label="Will you marry me?"></h2>
+      <div class="actions" id="actions" hidden>
+        <button class="btn btn-yes" id="yes" type="button">Yes, I will</button>
+        <button class="btn btn-no" id="no" type="button">No</button>
+      </div>
+      <p class="nomsg" id="noMsg" aria-live="polite"></p>
+    </div>
+    <div class="yescard" id="yesCard" hidden>
+      <h2 class="title-big" id="yesTitle"></h2>
+      <p id="yesText"></p>
+      <p class="muted" id="yesTe"></p>
+      <button class="btn btn-line" id="again" type="button">Watch our story again</button>
+    </div>
+  </section>
+</main>
+
+<div class="curtain" id="curtain" hidden><div class="cur-inner" id="curInner"><p class="cur-en" id="curEn"></p><p class="cur-te" id="curTe"></p></div></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<script>
+(function(){
+  'use strict';
+  var $=function(s,r){return (r||document).querySelector(s)};
+  var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+  var HER='Haasini', HIS=''; /* HIS: optional, shown as a signature after she says yes */
+  var reduce=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var SKIN='#ffd7b8';
+
+  /* ---------- Cute characters (SVG) ---------- */
+  function arm(sx,ang,sleeve){
+    return '<g transform="rotate('+ang+' '+sx+' -56)"><rect x="'+(sx-4.5)+'" y="-58" width="9" height="30" rx="4.5" fill="'+sleeve+'"/><circle cx="'+sx+'" cy="-27" r="5" fill="'+SKIN+'"/></g>';
+  }
+  function eyesSVG(kind,girl){
+    var c=girl?'#1d1420':'#2a1c16', s='';
+    if(kind==='happy'){
+      s+='<path d="M-16 -79 Q-11 -87 -6 -79 M6 -79 Q11 -87 16 -79" fill="none" stroke="'+c+'" stroke-width="2.6" stroke-linecap="round"/>';
+    }else{
+      s+='<ellipse cx="-11" cy="-80" rx="'+(girl?4.2:3.8)+'" ry="'+(girl?5.4:5)+'" fill="'+c+'"/><ellipse cx="11" cy="-80" rx="'+(girl?4.2:3.8)+'" ry="'+(girl?5.4:5)+'" fill="'+c+'"/><circle cx="-12.3" cy="-82.2" r="1.5" fill="#fff"/><circle cx="9.7" cy="-82.2" r="1.5" fill="#fff"/>';
+      if(girl)s+='<path d="M-15.5 -83.5 L-18.8 -86.2 M15.5 -83.5 L18.8 -86.2" stroke="'+c+'" stroke-width="1.8" stroke-linecap="round"/>';
+    }
+    return s+'<path d="M-16 -91 Q-11 -94.5 -6 -91 M6 -91 Q11 -94.5 16 -91" fill="none" stroke="'+c+'" stroke-width="2" stroke-linecap="round"/>';
+  }
+  function mouthSVG(kind){
+    if(kind==='big')return '<path d="M-8 -68 Q0 -54 8 -68Z" fill="#a8423f"/><path d="M-4 -61.5 Q0 -58.5 4 -61.5 Q0 -63.5 -4 -61.5Z" fill="#ff8a8a"/>';
+    return '<path d="M-6 -67 Q0 -61 6 -67" fill="none" stroke="#8a3b34" stroke-width="2.2" stroke-linecap="round"/>';
+  }
+  function faceCommon(){
+    return '<circle cx="-19" cy="-70" r="5" fill="#ff8fa6" opacity=".5"/><circle cx="19" cy="-70" r="5" fill="#ff8fa6" opacity=".5"/><path d="M-1.8 -73 Q0 -70.8 1.8 -73" fill="none" stroke="#d9a07f" stroke-width="1.6" stroke-linecap="round"/>';
+  }
+  function boyHead(o){
+    return '<g transform="rotate('+(o.tilt||0)+' 0 -56)"><circle cx="-30" cy="-80" r="6" fill="'+SKIN+'"/><circle cx="30" cy="-80" r="6" fill="'+SKIN+'"/><circle cx="0" cy="-82" r="30" fill="'+SKIN+'"/>'
+      +'<path d="M-32 -82 Q-35 -119 0 -117 Q35 -119 32 -82 Q27 -99 9 -101 Q-3 -93 -20 -99 Q-30 -95 -32 -82Z" fill="#2a1c16"/><path d="M-6 -115 Q7 -128 20 -112 Q9 -109 -6 -115Z" fill="#2a1c16"/>'
+      +eyesSVG(o.eyes,false)+faceCommon()+mouthSVG(o.mouth)+'</g>';
+  }
+  function girlHead(o){
+    return '<g transform="rotate('+(o.tilt||0)+' 0 -56)"><circle cx="0" cy="-84" r="34" fill="#1d1420"/><circle cx="-30" cy="-72" r="3.2" fill="#f3c978"/><circle cx="30" cy="-72" r="3.2" fill="#f3c978"/><circle cx="0" cy="-82" r="30" fill="'+SKIN+'"/>'
+      +'<path d="M-31 -82 Q-34 -119 0 -117 Q34 -119 31 -82 Q25 -100 7 -101 Q-5 -92 -18 -100 Q-28 -96 -31 -82Z" fill="#1d1420"/>'
+      +'<g fill="#fff"><circle cx="-26" cy="-106" r="3.6"/><circle cx="-19" cy="-111" r="3.6"/><circle cx="-11" cy="-114" r="3.6"/></g><g fill="#ffd54f"><circle cx="-26" cy="-106" r="1.2"/><circle cx="-19" cy="-111" r="1.2"/><circle cx="-11" cy="-114" r="1.2"/></g>'
+      +eyesSVG(o.eyes,true)+'<circle cx="0" cy="-88" r="1.8" fill="#d62f4b"/>'+faceCommon()+mouthSVG(o.mouth)+'</g>';
+  }
+  function boy(o){
+    o=o||{};var s=o.s||1,shirt=o.shirt||'#4f93ea',pants=o.pants||'#2f3b73';
+    var g='<g transform="translate('+(o.x||0)+' '+(o.y||0)+') scale('+s+' '+s+')">';
+    if(o.kneel){
+      g+='<rect x="-42" y="-12" width="38" height="12" rx="6" fill="'+pants+'"/><ellipse cx="-44" cy="-6" rx="5" ry="7" fill="#fff"/><rect x="-20" y="-34" width="30" height="24" rx="10" fill="'+pants+'"/><rect x="-6" y="-36" width="34" height="15" rx="7" fill="'+pants+'"/><rect x="17" y="-36" width="13" height="36" rx="6" fill="'+pants+'"/><ellipse cx="25" cy="-1" rx="10" ry="5" fill="#fff"/>';
+    }else{
+      g+='<rect x="-15" y="-26" width="11" height="26" rx="5" fill="'+pants+'"/><rect x="4" y="-26" width="11" height="26" rx="5" fill="'+pants+'"/><ellipse cx="-10" cy="-1" rx="9" ry="4.5" fill="#fff"/><ellipse cx="10" cy="-1" rx="9" ry="4.5" fill="#fff"/>';
+    }
+    g+='<rect x="-21" y="-62" width="42" height="42" rx="15" fill="'+shirt+'"/>';
+    if(o.formal)g+='<path d="M-8 -62 L0 -46 L8 -62Z" fill="#fff"/><path d="M-7.5 -58 L0 -54.5 L-7.5 -51Z M7.5 -58 L0 -54.5 L7.5 -51Z" fill="#c2203f"/><circle cx="0" cy="-54.5" r="2.4" fill="#c2203f"/><path d="M-8 -62 L-3 -36 M8 -62 L3 -36" stroke="rgba(0,0,0,.25)" stroke-width="1.5"/>';
+    return g+arm(-23,o.armL||0,shirt)+arm(23,o.armR||0,shirt)+boyHead(o)+(o.extra||'')+'</g>';
+  }
+  function girl(o){
+    o=o||{};var s=o.s||1,dress=o.dress||'#ff6f91',dup=o.dup||'#ffd36b';
+    var g='<g transform="translate('+(o.x||0)+' '+(o.y||0)+') scale('+s+' '+s+')">';
+    g+='<g fill="#1d1420"><ellipse cx="-31" cy="-60" rx="7" ry="9"/><ellipse cx="-33" cy="-46" rx="6.5" ry="8.5"/><ellipse cx="-34" cy="-33" rx="6" ry="8"/><ellipse cx="-34" cy="-22" rx="5" ry="6.5"/></g><circle cx="-34" cy="-15" r="3.6" fill="#f3c978"/>';
+    g+='<rect x="-10" y="-14" width="7" height="14" rx="3" fill="'+SKIN+'"/><rect x="3" y="-14" width="7" height="14" rx="3" fill="'+SKIN+'"/><ellipse cx="-6.5" cy="-1" rx="7.5" ry="3.8" fill="#f3c978"/><ellipse cx="6.5" cy="-1" rx="7.5" ry="3.8" fill="#f3c978"/>';
+    g+='<path d="M-19 -62 L19 -62 L31 -14 Q0 -6 -31 -14Z" fill="'+dress+'"/><path d="M-23.5 -44 L23.5 -44 L24.7 -39 L-24.7 -39Z" fill="#f3c978"/><path d="M-30.4 -18.5 Q0 -10.5 30.4 -18.5 L31 -14 Q0 -6 -31 -14Z" fill="#f3c978"/><path d="M-19 -62 L-5 -62 L25 -28 L15 -23Z" fill="'+dup+'" opacity=".92"/>';
+    return g+arm(-23,o.armL||0,dress)+arm(23,o.armR||0,dress)+girlHead(o)+(o.extra||'')+'</g>';
+  }
+  function svgWrap(vb,inner,cls){return '<svg viewBox="'+vb+'" class="'+(cls||'')+'" aria-hidden="true">'+inner+'</svg>'}
+  function heart(x,y,s,c){return '<g transform="translate('+x+' '+y+') scale('+s+')"><path class="fl" d="M0 7 C-14 -3 -9 -13 0 -6 C9 -13 14 -3 0 7Z" fill="'+c+'"/></g>'}
+  function sparkle(x,y,s){return '<g transform="translate('+x+' '+y+') scale('+s+')"><path class="spark" d="M0 -8 L2 -2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2 -2Z" fill="#fff"/></g>'}
+  function grad(id,a,b){return '<defs><linearGradient id="'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+a+'"/><stop offset="1" stop-color="'+b+'"/></linearGradient></defs>'}
+  function bg(id,a,b){return grad(id,a,b)+'<rect width="320" height="210" fill="url(#'+id+')"/>'}
+  function cloud(x,y,s){return '<g fill="#fff" opacity=".92" transform="translate('+x+' '+y+') scale('+(s||1)+')"><ellipse rx="22" ry="10"/><ellipse cx="14" cy="-6" rx="14" ry="10"/><ellipse cx="-12" cy="-5" rx="12" ry="8"/></g>'}
+  function gift(c,tx){return '<g transform="translate('+tx+' -52)"><rect x="-11" y="-20" width="22" height="20" rx="2" fill="'+c+'"/><rect x="-2.5" y="-20" width="5" height="20" fill="#ffd166"/><path d="M0 -20 Q-10 -31 -5 -21 M0 -20 Q10 -31 5 -21" stroke="#ffd166" stroke-width="3" fill="none" stroke-linecap="round"/></g>'}
+  var HAT='<path d="M-12 -112 L0 -142 L12 -112Z" fill="#ff8aa3"/><circle cx="0" cy="-143" r="3.5" fill="#ffd45c"/><circle cx="-4" cy="-122" r="2" fill="#fff"/><circle cx="4" cy="-130" r="2" fill="#fff"/>';
+
+  /* ---------- Journey scenes ---------- */
+  function sc1(){
+    return bg('sg1','#8fd3ff','#fff0d2')+'<circle cx="270" cy="42" r="22" fill="#ffd45c"/>'+cloud(60,40)+cloud(170,26,.7)
+      +'<ellipse cx="70" cy="222" rx="200" ry="62" fill="#8fd18a"/><ellipse cx="270" cy="226" rx="170" ry="58" fill="#6fbf78"/>'
+      +'<rect x="26" y="106" width="9" height="56" rx="3" fill="#8b5a3c"/><circle cx="30" cy="92" r="28" fill="#4fae6a"/><circle cx="46" cy="106" r="17" fill="#5cbf78"/>'
+      +'<path d="M62 194 L258 194 L276 208 L44 208Z" fill="#ff8aa3"/>'
+      +boy({x:128,y:196,s:.8,armR:-20,eyes:'happy',mouth:'big'})+girl({x:192,y:196,s:.8,armL:20,eyes:'happy',mouth:'big'})
+      +heart(160,78,2.2,'#ff6f91')+heart(120,56,1.2,'#ff9fb1')+heart(204,60,1.4,'#ff9fb1');
+  }
+  function sc2(){
+    var suitcase='<g transform="translate(-23 0)"><rect x="-12" y="-22" width="24" height="22" rx="4" fill="#e0522d"/><path d="M-5 -22 V-27 H5 V-22" fill="none" stroke="#7a2b15" stroke-width="2.4"/><rect x="-12" y="-12" width="24" height="3" fill="#b8401f"/></g>';
+    var camera='<g transform="translate(50 -47)"><rect x="-9" y="-6" width="18" height="12" rx="3" fill="#333"/><circle cx="0" cy="0" r="4" fill="#9ad"/><rect x="-5" y="-9" width="8" height="3" fill="#555"/></g>';
+    return bg('sg2','#ff9f7a','#ffe7b8')+'<circle cx="240" cy="96" r="30" fill="#ffd36b" opacity=".95"/>'
+      +'<path d="M-10 150 L60 80 L110 130 L160 70 L230 140 L330 90 V210 H-10Z" fill="#8a5a7a" opacity=".55"/><path d="M-10 170 L90 110 L170 160 L260 105 L330 150 V210 H-10Z" fill="#5c3d63" opacity=".6"/>'
+      +'<path d="M0 210 L0 168 Q160 150 320 168 V210Z" fill="#4a3550"/><path d="M130 210 L150 170 L170 170 L190 210Z" fill="#33263a"/>'
+      +'<g transform="translate(70 40) rotate(-12)"><path d="M0 0 L34 6 L0 12 L6 6Z" fill="#fff"/><path d="M12 6 L8 -6 L18 -6 L24 6Z" fill="#e8eef5"/></g><path d="M64 48 Q30 56 0 52" stroke="#fff" stroke-width="2" opacity=".7" fill="none" stroke-dasharray="3 4"/>'
+      +'<rect x="158" y="130" width="4" height="42" fill="#8b5a3c"/><rect x="118" y="108" width="84" height="24" rx="4" fill="#fff6e0" stroke="#8b5a3c" stroke-width="2"/><text x="160" y="124" text-anchor="middle" font-size="8.5" font-family="Nunito,sans-serif" font-weight="700" fill="#7a2b15">Anywhere with you</text>'
+      +boy({x:80,y:198,s:.8,eyes:'happy',mouth:'smile',shirt:'#3fb6a8',extra:suitcase})+girl({x:240,y:198,s:.8,armR:-60,eyes:'happy',mouth:'big',dress:'#ff8f5a',extra:camera})
+      +heart(160,64,1.6,'#fff')+sparkle(40,70,1)+sparkle(290,60,.8);
+  }
+  function sc3(){
+    return bg('sg3','#e9f2ef','#d5e6e1')
+      +'<rect x="20" y="22" width="86" height="64" rx="6" fill="#bfe3ff" stroke="#fff" stroke-width="5"/><path d="M20 72 L50 52 L72 66 L106 42 V86 H20Z" fill="#9bd0a5"/>'
+      +'<rect x="214" y="24" width="84" height="58" rx="6" fill="#fff" stroke="#c9d8d3" stroke-width="3"/><rect x="226" y="58" width="10" height="16" fill="#4f93ea"/><rect x="244" y="50" width="10" height="24" fill="#4f93ea"/><rect x="262" y="40" width="10" height="34" fill="#4f93ea"/><path d="M224 56 L246 44 L264 32 L284 34" stroke="#ff6f91" stroke-width="3.5" fill="none" stroke-linecap="round"/>'
+      +heart(160,52,2,'#ff6f91')
+      +boy({x:100,y:182,s:.8,eyes:'open',mouth:'smile',shirt:'#f5a25d'})+girl({x:220,y:182,s:.8,eyes:'open',mouth:'smile',dress:'#4fb0a5',dup:'#ffe08a'})
+      +'<rect x="0" y="152" width="320" height="10" fill="#b57a4e"/><rect x="0" y="162" width="320" height="48" fill="#9a6440"/>'
+      +'<rect x="78" y="124" width="44" height="28" rx="3" fill="#d9dde2"/><circle cx="100" cy="138" r="4" fill="#ff6f91"/><rect x="198" y="124" width="44" height="28" rx="3" fill="#d9dde2"/><circle cx="220" cy="138" r="4" fill="#ff6f91"/>'
+      +'<rect x="140" y="138" width="12" height="14" rx="2" fill="#fff"/><rect x="170" y="138" width="12" height="14" rx="2" fill="#fff"/><path d="M146 134 Q143 128 146 123 M176 134 Q173 128 176 123" stroke="#fff" stroke-width="2" fill="none" opacity=".8"/>'
+      +'<path d="M276 152 L296 152 L292 134 L280 134Z" fill="#c4683f"/><path d="M286 134 Q272 116 278 104 M286 134 Q290 112 298 108 M286 134 Q284 114 286 100" stroke="#3f9b5d" stroke-width="4" fill="none" stroke-linecap="round"/>';
+  }
+  function sc4(){
+    var s=bg('sg4','#ffd9b8','#ffeedd')+'<path d="M0 22 L40 38 L80 46 L120 38 L160 22 L200 38 L240 46 L280 38 L320 22" fill="none" stroke="#8b5a3c" stroke-width="1.5" stroke-linejoin="round"/>';
+    [[40,38],[80,46],[120,38],[200,38],[240,46],[280,38]].forEach(function(p,i){s+='<circle cx="'+p[0]+'" cy="'+(p[1]+5)+'" r="4" fill="'+(i%2?'#ffd45c':'#ff9fb1')+'"/>'});
+    s+=boy({x:95,y:182,s:.8,eyes:'happy',mouth:'big',shirt:'#e86b6b'})+girl({x:225,y:182,s:.8,eyes:'happy',mouth:'big',dress:'#6fb7e8',dup:'#fff0b0'})
+      +'<rect x="0" y="152" width="320" height="58" fill="#d9534f"/><rect x="0" y="148" width="320" height="8" fill="#fff"/>'
+      +'<ellipse cx="95" cy="152" rx="30" ry="6" fill="#fff"/><path d="M76 150 Q95 124 116 150Z" fill="#f2b24a"/><ellipse cx="225" cy="152" rx="30" ry="6" fill="#fff"/><path d="M206 150 Q225 124 246 150Z" fill="#f2b24a"/>'
+      +'<ellipse cx="160" cy="152" rx="24" ry="6" fill="#fff"/><path d="M140 150 Q160 120 180 150Z" fill="#f6c453"/><circle cx="154" cy="140" r="2" fill="#d98c1f"/><circle cx="165" cy="142" r="2" fill="#d98c1f"/>'
+      +'<rect x="128" y="134" width="9" height="16" rx="2" fill="#bfe3ff" opacity=".9"/><rect x="184" y="134" width="9" height="16" rx="2" fill="#bfe3ff" opacity=".9"/>'
+      +heart(160,104,1.6,'#ff6f91')+sparkle(40,100,.8)+sparkle(284,96,.8);
+    return s;
+  }
+  function sc5(){
+    function by(x){var t=x/320;return 18*(1-t)*(1-t)+104*t*(1-t)+18*t*t}
+    var s=bg('sg5','#ffe3ec','#fff4d8')+'<path d="M0 18 Q160 52 320 18" fill="none" stroke="#8b5a3c" stroke-width="1.5"/>',cols=['#ff6f91','#ffd45c','#4f93ea','#6fcf97'],i;
+    for(i=0;i<10;i++){var x=16+i*32,y=by(x);s+='<path d="M'+(x-9)+' '+(y-1)+' L'+(x+9)+' '+(y-1)+' L'+x+' '+(y+16)+'Z" fill="'+cols[i%4]+'"/>'}
+    s+='<ellipse cx="34" cy="98" rx="15" ry="19" fill="#ff6f91"/><path d="M34 117 Q30 140 36 160" stroke="#8b5a3c" fill="none"/><ellipse cx="288" cy="102" rx="15" ry="19" fill="#4f93ea"/><path d="M288 121 Q292 140 286 160" stroke="#8b5a3c" fill="none"/><ellipse cx="262" cy="84" rx="12" ry="15" fill="#ffd45c"/><path d="M262 99 Q258 130 264 160" stroke="#8b5a3c" fill="none"/>'
+      +boy({x:90,y:182,s:.8,armL:150,armR:-150,eyes:'happy',mouth:'big',shirt:'#4f93ea',extra:HAT})+girl({x:230,y:182,s:.8,armL:150,armR:-150,eyes:'happy',mouth:'big',extra:HAT})
+      +'<rect x="0" y="152" width="320" height="58" fill="#ef8a8a"/><rect x="0" y="148" width="320" height="8" fill="#fff"/>'
+      +'<g transform="translate(160 150)"><rect x="-28" y="-18" width="56" height="18" rx="3" fill="#fff0f3"/><rect x="-28" y="-18" width="56" height="7" rx="3" fill="#ff8aa3"/><rect x="-20" y="-38" width="40" height="20" rx="3" fill="#ffe3b3"/><rect x="-20" y="-38" width="40" height="7" rx="3" fill="#ff6f91"/><rect x="-8" y="-50" width="3" height="12" fill="#4f93ea"/><rect x="5" y="-50" width="3" height="12" fill="#ffd45c"/><path d="M-6.5 -52 q-3 -6 0 -9 q3 3 0 9z M6.5 -52 q-3 -6 0 -9 q3 3 0 9z" fill="#ff9f1c"/></g>'
+      +sparkle(130,90,.9)+sparkle(196,86,.9);
+    return s;
+  }
+  function sc6(){
+    return bg('sg6','#ffd6e0','#fff0e8')+'<circle cx="40" cy="40" r="4" fill="#ffd45c"/><circle cx="280" cy="50" r="4" fill="#4f93ea"/><circle cx="70" cy="110" r="3" fill="#ff6f91"/><circle cx="260" cy="120" r="3" fill="#6fcf97"/>'
+      +'<rect x="0" y="176" width="320" height="34" fill="#f4b6c2"/>'
+      +boy({x:100,y:192,s:.8,armR:-80,eyes:'happy',mouth:'big',shirt:'#4f93ea',extra:gift('#ef4b6c',52)})+girl({x:220,y:192,s:.8,armL:80,eyes:'happy',mouth:'big',dress:'#ff6f91',extra:gift('#3f8fe0',-52)})
+      +heart(160,76,2.6,'#ff4d6d')+sparkle(136,56,1)+sparkle(188,52,.9)+sparkle(160,110,.7);
+  }
+  var SCENES=[
+    {yr:1,title:'Happy moments together',te:'Prathi chinna navvu oka memory ayindi.',en:'Every little laugh became a memory.',fn:sc1},
+    {yr:3,title:'Travelling together',te:'Roads em ayina, nuvvu pakkana unte chalu.',en:'Any road is perfect with you beside me.',fn:sc2},
+    {yr:5,title:'Working together',te:'Mana kalala kosam kalisi kashtapaddam.',en:'We worked hard for our dreams, side by side.',fn:sc3},
+    {yr:6,title:'Eating together',te:'Nee tho tinte prathi bhojanam special.',en:'Every meal is special when it is shared with you.',fn:sc4},
+    {yr:8,title:'Celebrating birthdays',te:'Nee birthday ante naku pandaga.',en:'Your birthday is a festival for me.',fn:sc5},
+    {yr:10,title:'Gifts for each other',te:'Ichina gifts kanna, kalisi gadipina time ne goppa gift.',en:'The time we spent together is the best gift.',fn:sc6}
+  ];
+
+  /* ---------- Wedding templates ---------- */
+  var TPL=[
+    {id:'palace',name:'Royal Palace',desc:'Maroon and gold, crystal chandeliers, marigold arches.',c1:'#3d0b1a',c2:'#8a1a38',floor:'#2a0712',acc:'#f3c978',f1:'#ffb347',f2:'#ff6b6b',gd:'#c2203f',gdup:'#f3c978',bs:'#1f3a5f',dots:['#8a1a38','#f3c978','#ffb347']},
+    {id:'beach',name:'Beach Sunset',desc:'Sea breeze, white drapes and vows at golden hour.',c1:'#f58b6b',c2:'#ffd9a8',floor:'#f1d49a',acc:'#ffffff',f1:'#ffffff',f2:'#ffc2d1',gd:'#fff4ea',gdup:'#ffd1dc',bs:'#cdbd9f',dots:['#f58b6b','#2fa7b8','#ffd9a8']},
+    {id:'garden',name:'Garden Blossom',desc:'Blush and sage florals, hanging lanterns, open sky.',c1:'#bfe3c9',c2:'#fbe0e6',floor:'#8fc79a',acc:'#e86f8f',f1:'#ff8fab',f2:'#ffffff',gd:'#ff9fb8',gdup:'#fff0f4',bs:'#3b5a4a',dots:['#bfe3c9','#ff8fab','#fbe0e6']},
+    {id:'mandap',name:'Temple Mandapam',desc:'Traditional pillars, jasmine, marigold garlands and kalash.',c1:'#7a1f0f',c2:'#f2a900',floor:'#5a1409',acc:'#fff1c9',f1:'#ff9d2e',f2:'#ffffff',gd:'#c2203f',gdup:'#ffd36b',bs:'#f5e2b8',dots:['#7a1f0f','#f2a900','#fff1c9']},
+    {id:'lights',name:'Midnight Lights',desc:'Starry night, fairy lights and candlelit tables.',c1:'#0b1330',c2:'#2b3a77',floor:'#0a0f24',acc:'#ffd98a',f1:'#ffe9b0',f2:'#ff9fb1',gd:'#ff6f91',gdup:'#ffd98a',bs:'#8b2d4f',dots:['#0b1330','#2b3a77','#ffd98a']}
+  ];
+  var MOT={
+    palace:function(t){
+      var s='<rect x="22" y="26" width="14" height="94" rx="3" fill="'+t.acc+'" opacity=".35"/><rect x="204" y="26" width="14" height="94" rx="3" fill="'+t.acc+'" opacity=".35"/><path d="M120 0 V14" stroke="'+t.acc+'" stroke-width="1.5"/><path d="M100 24 Q120 8 140 24Z" fill="'+t.acc+'"/>',i;
+      for(i=0;i<5;i++)s+='<circle cx="'+(104+i*8)+'" cy="'+(29+(i%2)*4)+'" r="2" fill="#fff6d6"/>';
+      return s+'<path d="M100 150 L140 150 L128 118 L112 118Z" fill="#b0213f"/>';
+    },
+    beach:function(){
+      return '<circle cx="190" cy="58" r="16" fill="#ffe9b8"/><rect y="92" width="240" height="26" fill="#2fa7b8"/><path d="M0 100 Q15 94 30 100 T60 100 T90 100 T120 100 T150 100 T180 100 T210 100 T240 100" fill="none" stroke="#fff" stroke-width="2" opacity=".7"/><path d="M78 28 Q68 70 74 120 M162 28 Q172 70 166 120" stroke="#fff" stroke-width="6" opacity=".75" fill="none" stroke-linecap="round"/>';
+    },
+    garden:function(t){
+      var s='<ellipse cx="16" cy="112" rx="28" ry="15" fill="#6fb37c"/><ellipse cx="226" cy="110" rx="30" ry="16" fill="#6fb37c"/>',i;
+      [44,64,176,196].forEach(function(x,k){var y=18+(k%2)*10;s+='<path d="M'+x+' 0 V'+y+'" stroke="#6b5b4a" stroke-width="1"/><circle cx="'+x+'" cy="'+(y+7)+'" r="7" fill="#ffe3a0"/><circle cx="'+x+'" cy="'+(y+7)+'" r="3.5" fill="#fff6d0"/>'});
+      for(i=0;i<7;i++)s+='<circle cx="'+(10+i*9)+'" cy="'+(104+(i%3)*5)+'" r="4.5" fill="'+(i%2?t.f1:t.f2)+'"/><circle cx="'+(222-i*8)+'" cy="'+(102+(i%3)*5)+'" r="4.5" fill="'+(i%2?t.f2:t.f1)+'"/>';
+      return s;
+    },
+    mandap:function(t){
+      return '<rect x="50" y="34" width="7" height="86" fill="'+t.acc+'" opacity=".55"/><rect x="183" y="34" width="7" height="86" fill="'+t.acc+'" opacity=".55"/><path d="M44 30 H196 L186 44 H54Z" fill="#c2203f"/><path d="M54 46 Q87 64 120 46 Q153 64 186 46" fill="none" stroke="'+t.f1+'" stroke-width="5" stroke-dasharray="1 6" stroke-linecap="round"/>'
+        +'<ellipse cx="204" cy="124" rx="8" ry="3" fill="#d4a017"/><path d="M198 124 Q196 110 204 108 Q212 110 210 124Z" fill="#e0b030"/><circle cx="204" cy="106" r="5" fill="#8b5a2b"/><path d="M200 102 L204 96 L208 102Z" fill="#3f9b5d"/>';
+    },
+    lights:function(t){
+      var s='<circle cx="196" cy="34" r="12" fill="#fff6d6"/><path d="M0 44 Q120 76 240 44" fill="none" stroke="#3a3a55"/>',i;
+      for(i=0;i<18;i++)s+='<circle cx="'+((i*53)%240)+'" cy="'+(((i*29)%34)+4)+'" r="1" fill="#fff" opacity=".8"/>';
+      for(i=0;i<=12;i++){var u=i/12;s+='<circle cx="'+(240*u).toFixed(1)+'" cy="'+(((1-u)*(1-u)*44+2*(1-u)*u*76+u*u*44)).toFixed(1)+'" r="2.4" fill="'+t.acc+'"/>'}
+      return s+'<ellipse cx="34" cy="132" rx="22" ry="5" fill="#1b2347"/><circle cx="28" cy="126" r="2" fill="#ffd98a"/><circle cx="40" cy="126" r="2" fill="#ffd98a"/><ellipse cx="206" cy="134" rx="22" ry="5" fill="#1b2347"/><circle cx="200" cy="128" r="2" fill="#ffd98a"/><circle cx="212" cy="128" r="2" fill="#ffd98a"/>';
+    }
+  };
+  function arch(t){
+    var s='<path d="M80 120 V62 Q80 26 120 26 Q160 26 160 62 V120" fill="none" stroke="'+t.acc+'" stroke-width="5" stroke-linecap="round" opacity=".9"/>',pts=[],i;
+    for(i=0;i<5;i++){pts.push([80,118-i*14]);pts.push([160,118-i*14])}
+    for(i=0;i<=8;i++){var a=Math.PI*i/8;pts.push([120-40*Math.cos(a),62-36*Math.sin(a)])}
+    pts.forEach(function(p,k){var x=p[0].toFixed(1),y=p[1].toFixed(1);s+='<circle cx="'+x+'" cy="'+y+'" r="5" fill="'+(k%2?t.f1:t.f2)+'"/><circle cx="'+x+'" cy="'+y+'" r="1.6" fill="#ffd54f"/>'});
+    return s;
+  }
+  function tpl(t,sfx){
+    var id='tg'+t.id+(sfx||'');
+    return '<defs><linearGradient id="'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+t.c1+'"/><stop offset="1" stop-color="'+t.c2+'"/></linearGradient></defs><rect width="240" height="150" fill="url(#'+id+')"/><rect y="118" width="240" height="32" fill="'+t.floor+'"/>'+MOT[t.id](t)+arch(t);
+  }
+
+  /* ---------- Proposal stage ---------- */
+  function bouquet(c1,c2){
+    return '<g transform="translate(-40 -32)"><path d="M0 0 L-7 -24 M0 0 L0 -28 M0 0 L7 -24" stroke="#3f8a4f" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="-8" cy="-28" r="6" fill="'+c1+'"/><circle cx="0" cy="-33" r="6.5" fill="'+c2+'"/><circle cx="8" cy="-28" r="6" fill="'+c1+'"/><circle cx="-8" cy="-28" r="2" fill="#ffd54f"/><circle cx="0" cy="-33" r="2" fill="#ffd54f"/><circle cx="8" cy="-28" r="2" fill="#ffd54f"/><path d="M-9 -9 L9 -9 L3 6 L-3 6Z" fill="#fff" opacity=".95"/></g>';
+  }
+  var RINGBOX='<g transform="translate(52 -64)"><rect x="-10" y="0" width="20" height="13" rx="3" fill="#7a1530"/><path d="M-10 0 L-8 -9 L8 -9 L10 0Z" fill="#a1223f"/><circle cx="0" cy="-5" r="5.4" fill="none" stroke="#ffd166" stroke-width="2.6"/><path d="M-3.4 -11 L0 -16 L3.4 -11 L0 -7.6Z" fill="#e6fbff"/><g transform="translate(13 -12)"><path class="spark" d="M0 -6 L1.5 -1.5 L6 0 L1.5 1.5 L0 6 L-1.5 1.5 L-6 0 L-1.5 -1.5Z" fill="#fff"/></g></g>';
+  var chosen=null;
+  function stageSVG(pose){
+    var t=chosen||TPL[0];
+    var s='<svg viewBox="0 0 360 300" role="img" aria-label="Haasini and her love at the wedding setting she chose"><svg x="0" y="0" width="360" height="300" viewBox="0 0 240 150" preserveAspectRatio="xMidYMid slice">'+tpl(t,'s')+'</svg>';
+    if(pose==='ask'){
+      s+=girl({x:236,y:264,s:1.1,dress:t.gd,dup:t.gdup,armL:158,armR:-158,eyes:'open',mouth:'smile'})
+        +boy({x:136,y:264,s:1.1,kneel:true,formal:true,shirt:t.bs,pants:t.bs,tilt:10,eyes:'open',mouth:'smile',armR:-95,armL:35,extra:bouquet(t.f1,t.f2)+RINGBOX});
+    }else{
+      s+=girl({x:232,y:264,s:1.1,dress:t.gd,dup:t.gdup,armL:150,armR:-150,eyes:'happy',mouth:'big'})
+        +boy({x:140,y:264,s:1.1,formal:true,shirt:t.bs,pants:t.bs,armL:150,armR:-150,eyes:'happy',mouth:'big'})
+        +heart(186,150,4.2,'#ff4d6d')+sparkle(150,110,1.4)+sparkle(222,100,1.2)+sparkle(186,196,1);
+    }
+    return s+'</svg>';
+  }
+  function buildPetals(t){
+    var h='',i;
+    for(i=0;i<26;i++){h+='<i style="left:'+(Math.random()*100).toFixed(1)+'%;animation-duration:'+(6+Math.random()*6).toFixed(1)+'s;animation-delay:'+(-Math.random()*10).toFixed(1)+'s;width:'+(8+Math.random()*8).toFixed(0)+'px;height:'+(11+Math.random()*9).toFixed(0)+'px;background:'+(i%2?t.f1:t.f2)+'"></i>'}
+    $('#petals').innerHTML=h;
+  }
+
+  /* ---------- Sound ---------- */
+  var AC=null,muted=false;
+  function unlock(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){}}
+  function tone(freqs,dur,type,vol){
+    if(muted)return;dur=dur||.12;type=type||'sine';vol=vol||.05;
+    try{
+      unlock();if(!AC)return;var t=AC.currentTime;
+      freqs.forEach(function(f,i){
+        var o=AC.createOscillator(),g=AC.createGain();
+        o.type=type;o.frequency.value=f;
+        g.gain.setValueAtTime(vol,t+i*dur);g.gain.exponentialRampToValueAtTime(0.0001,t+(i+1)*dur);
+        o.connect(g);g.connect(AC.destination);o.start(t+i*dur);o.stop(t+(i+1)*dur);
+      });
+    }catch(e){}
+  }
+  $('#snd').addEventListener('click',function(){
+    muted=!muted;this.textContent=muted?'Sound off':'Sound on';this.setAttribute('aria-pressed',muted?'true':'false');
+  });
+
+  /* ---------- Screen flow ---------- */
+  var SCREENS=['s-intro','s-journey','s-quiz','s-templates','s-finale'],curScreen=null;
+  function setStepper(id){
+    var n={'s-journey':1,'s-quiz':1,'s-templates':2,'s-finale':3}[id]||0;
+    $('#stepper').hidden=!n;
+    $$('.step').forEach(function(el){var k=+el.dataset.n;el.classList.toggle('on',k===n);el.classList.toggle('done',k<n)});
+  }
+  function go(id){
+    var next=$('#'+id),prev=curScreen?$('#'+curScreen):null;curScreen=id;
+    function show(){
+      SCREENS.forEach(function(s){$('#'+s).hidden=(s!==id)});
+      next.classList.remove('out');next.classList.remove('in');void next.offsetWidth;next.classList.add('in');
+      setStepper(id);window.scrollTo(0,0);
+    }
+    if(prev&&prev!==next){prev.classList.add('out');setTimeout(show,420)}else show();
+  }
+  function wait(ms){return new Promise(function(r){setTimeout(r,ms)})}
+
+  /* Intro */
+  var introTimers=[];
+  $('#introArt').innerHTML=svgWrap('0 0 300 150',
+    boy({x:118,y:142,s:1,armR:-20,eyes:'happy',mouth:'big'})+girl({x:182,y:142,s:1,armL:20,eyes:'happy',mouth:'big'})
+    +heart(150,26,2.2,'#ff6f91')+heart(96,30,1.2,'#ff9fb1')+heart(206,34,1.3,'#ff9fb1')+sparkle(60,40,1)+sparkle(246,50,.9));
+  function playIntro(){
+    var lines=$$('#letter .ln');
+    introTimers.forEach(clearTimeout);introTimers=[];
+    lines.forEach(function(l){l.classList.remove('on')});
+    $('#introGo').hidden=true;$('#skipIntro').hidden=false;
+    lines.forEach(function(l,i){
+      introTimers.push(setTimeout(function(){
+        l.classList.add('on');
+        if(i===lines.length-1){$('#introGo').hidden=false;$('#skipIntro').hidden=true}
+      },700+i*2200));
+    });
+  }
+  $('#skipIntro').addEventListener('click',function(){
+    introTimers.forEach(clearTimeout);introTimers=[];
+    $$('#letter .ln').forEach(function(l){l.classList.add('on')});
+    $('#introGo').hidden=false;this.hidden=true;
+  });
+  $('#introGo').addEventListener('click',function(){unlock();tone([523,659,784],.12);startJourney()});
+
+  /* Story 1: journey */
+  var si=0;
+  $('#tl').innerHTML=(function(){var h='',i;for(i=1;i<=10;i++)h+='<span>'+i+'</span>';return h})();
+  function startJourney(){si=0;go('s-journey');renderScene()}
+  function renderScene(){
+    var sc=SCENES[si],card=$('#sceneCard');
+    $('#sceneArt').innerHTML=svgWrap('0 0 320 210',sc.fn());
+    $('#sceneYear').textContent='Year '+sc.yr;
+    $('#sceneTitle').textContent=sc.title;$('#sceneTe').textContent=sc.te;$('#sceneEn').textContent=sc.en;
+    $$('#tl span').forEach(function(el,i){el.classList.toggle('on',i+1<=sc.yr)});
+    $('#nextScene').textContent=si===SCENES.length-1?'Now, a few questions':'Next memory';
+    card.classList.remove('pop');void card.offsetWidth;card.classList.add('pop');
+  }
+  $('#nextScene').addEventListener('click',function(){
+    tone([659,784],.1);si++;
+    if(si>=SCENES.length)startQuiz();else renderScene();
+  });
+
+  /* Story 1: questions */
+  var QS=[
+    {q:'How happy are you with our 10 years together?',o:[['Happy',70],['Very happy',90],['Super duper happy',100]]},
+    {q:'How much do you love me?',o:[['A lot',80],['More than biryani',95],['Infinity',100]]},
+    {q:'Are you ready for 10 more years with me?',o:[['Almost ready',75],['Ready',90],['Always ready',100]]},
+    {q:'Do you trust me with your forever?',o:[['Thinking',70],['Yes',90],['100% yes',100]]}
+  ];
+  var qi=0,picks=[],locked=false;
+  function avg(){return picks.length?Math.round(picks.reduce(function(a,b){return a+b},0)/picks.length):0}
+  function setMeter(){var a=avg();$('#mNum').textContent=a+'%';$('#mBar').style.width=a+'%'}
+  function startQuiz(){qi=0;picks=[];locked=false;$('#qBody').hidden=false;$('#qResult').hidden=true;go('s-quiz');renderQ()}
+  function renderQ(){
+    var q=QS[qi],box=$('#qOpts');
+    $('#qNum').textContent='Question '+(qi+1)+' of '+QS.length;$('#qText').textContent=q.q;box.innerHTML='';
+    q.o.forEach(function(o){
+      var b=document.createElement('button');b.type='button';b.className='opt';b.innerHTML='<span></span><b></b>';
+      b.firstChild.textContent=o[0];b.lastChild.textContent=o[1]+'%';
+      b.addEventListener('click',function(){pick(b,o[1])});box.appendChild(b);
+    });
+    setMeter();
+  }
+  function pick(btn,v){
+    if(locked)return;locked=true;btn.classList.add('sel');picks.push(v);setMeter();tone([659,880],.1);
+    setTimeout(function(){locked=false;qi++;if(qi<QS.length)renderQ();else showResult()},800);
+  }
+  function showResult(){
+    var a=avg();
+    $('#qBody').hidden=true;$('#qResult').hidden=false;
+    $('#rTitle').textContent='Our love meter: '+a+'%';
+    $('#rText').textContent=a>=100?'A perfect 100%. I knew it, Haasini.':'Migilina '+(100-a)+'% ni marriage tarvata kalisi fill chedham.';
+    tone([523,659,784,1047],.13);
+  }
+  $('#toStory2').addEventListener('click',function(){buildTemplates();go('s-templates')});
+
+  /* Story 2: templates */
+  function buildTemplates(){
+    var g=$('#tgrid');g.innerHTML='';chosen=null;$('#tPick').disabled=true;$('#tPick').textContent='Choose a wedding';$('#tMsg').textContent='';
+    TPL.forEach(function(t){
+      var b=document.createElement('button');b.type='button';b.className='tcard';b.setAttribute('aria-pressed','false');
+      b.innerHTML=svgWrap('0 0 240 150',tpl(t),'tsvg')+'<div class="tbody"><strong></strong><span></span><div class="dots"></div></div>';
+      $('strong',b).textContent=t.name;$('span',b).textContent=t.desc;
+      $('.dots',b).innerHTML=t.dots.map(function(c){return '<i style="background:'+c+'"></i>'}).join('');
+      b.addEventListener('click',function(){
+        $$('.tcard').forEach(function(x){x.setAttribute('aria-pressed','false')});
+        b.setAttribute('aria-pressed','true');chosen=t;
+        $('#tPick').disabled=false;$('#tPick').textContent='Choose '+t.name;
+        $('#tMsg').textContent=t.name+'. Beautiful choice.';tone([659,880],.1);
+      });
+      g.appendChild(b);
+    });
+  }
+  $('#tPick').addEventListener('click',function(){if(chosen)startFinale()});
+
+  /* Story 3: finale */
+  var runId=0,noCount=0;
+  function prepFinale(){
+    var t=chosen||TPL[0];
+    $('#stage').classList.remove('on');$('#stageArt').innerHTML=stageSVG('ask');buildPetals(t);
+    $('#pre').textContent=HER+',';$('#pre').classList.remove('on');$('#qTitle').innerHTML='';
+    var a=$('#actions');a.hidden=true;a.classList.remove('on');
+    $('#proposal').hidden=false;$('#yesCard').hidden=true;
+    noCount=0;$('#no').style.transform='';$('#yes').style.transform='';$('#noMsg').textContent='';
+  }
+  function curtainLine(id,en,te){
+    var ci=$('#curInner');$('#curEn').textContent=en;$('#curTe').textContent=te;
+    ci.classList.remove('on');void ci.offsetWidth;ci.classList.add('on');
+    return wait(4300).then(function(){if(id!==runId)return;ci.classList.remove('on');return wait(1300)});
+  }
+  function buildTitle(){
+    var el=$('#qTitle'),i=0,words='Will you marry me?'.split(' ');
+    el.innerHTML='';
+    words.forEach(function(w,wi){
+      var word=document.createElement('span');word.className='w';word.setAttribute('aria-hidden','true');
+      w.split('').forEach(function(ch){
+        var s=document.createElement('span');s.className='ch';s.textContent=ch;s.style.animationDelay=(i*0.11).toFixed(2)+'s';word.appendChild(s);i++;
+      });
+      el.appendChild(word);if(wi<words.length-1)el.appendChild(document.createTextNode(' '));
+    });
+    return i*110+800;
+  }
+  async function startFinale(){
+    var id=++runId;chosen=chosen||TPL[0];
+    var cu=$('#curtain');
+    cu.classList.remove('on');cu.hidden=false;void cu.offsetWidth;cu.classList.add('on');
+    await wait(950);if(id!==runId)return;
+    prepFinale();go('s-finale');
+    await wait(700);if(id!==runId)return;
+    await curtainLine(id,'Every struggle was worth it.','Anni kashtalu worth ayyayi, nuvvu naa pakkana unnanduku.');
+    if(id!==runId)return;
+    await curtainLine(id,'Now, it is our marriage.','Ippudu... mana pelli. '+chosen.name+'.');
+    if(id!==runId)return;
+    cu.classList.remove('on');await wait(1000);if(id!==runId)return;cu.hidden=true;
+    $('#stage').classList.add('on');tone([523,659,784],.2);
+    await wait(2600);if(id!==runId)return;
+    $('#pre').classList.add('on');
+    await wait(1800);if(id!==runId)return;
+    var d=buildTitle();tone([523,587,659,698,784,880,988,1047],.16);
+    await wait(d+300);if(id!==runId)return;
+    var a=$('#actions');a.hidden=false;void a.offsetWidth;a.classList.add('on');
+  }
+  var NOMSG=['Take your time, Haasini. I will wait forever.','Are you sure? Look at the ring once more.','Naa heart already yes ani cheptundi.','This button is shy. The other one is waiting for you.'];
+  $('#no').addEventListener('click',function(){
+    $('#noMsg').textContent=NOMSG[noCount%NOMSG.length];noCount++;
+    this.style.transform='scale('+Math.max(.6,1-noCount*.08).toFixed(2)+')';
+    $('#yes').style.transform='scale('+Math.min(1.25,1+noCount*.06).toFixed(2)+')';
+    tone([220],.14,'sine',.04);
+  });
+  $('#yes').addEventListener('click',function(){
+    var t=chosen||TPL[0];
+    $('#stageArt').innerHTML=stageSVG('yes');
+    $('#proposal').hidden=true;$('#yesCard').hidden=false;
+    $('#yesTitle').textContent=HER+' said yes!';
+    $('#yesText').textContent='Thank you for walking into my forever. Our wedding will be a '+t.name+' celebration.'+(HIS?' Forever yours, '+HIS+'.':'');
+    $('#yesTe').textContent='Ee roju nunchi mana love story lo kotha chapter modalaindi.';
+    var cols=[t.f1,t.f2,t.acc,'#ff4d6d','#ffffff'];
+    burst(cols);setTimeout(function(){burst(cols)},2200);
+    tone([523,659,784,1047,784,1047,1319],.14);
+  });
+  $('#again').addEventListener('click',function(){
+    runId++;stopConfetti();$('#curtain').hidden=true;chosen=null;
+    go('s-intro');playIntro();
+  });
+
+  /* Confetti */
+  var cv=$('#confetti'),cx=cv.getContext('2d'),parts=[],raf=0,endT=0;
+  function burst(cols){
+    if(reduce)return;
+    cv.width=window.innerWidth;cv.height=window.innerHeight;parts=[];
+    for(var i=0;i<110;i++)parts.push({x:Math.random()*cv.width,y:-Math.random()*cv.height*.7-10,vx:(Math.random()-.5)*1.6,vy:1.4+Math.random()*2.6,r:Math.random()*6,vr:(Math.random()-.5)*.12,s:.6+Math.random()*.8,c:cols[i%cols.length],k:i%3});
+    endT=performance.now()+8000;cancelAnimationFrame(raf);raf=requestAnimationFrame(frame);
+  }
+  function frame(t){
+    cx.clearRect(0,0,cv.width,cv.height);var alive=0;
+    parts.forEach(function(q){
+      q.x+=q.vx+Math.sin(q.y/40)*.5;q.y+=q.vy;q.r+=q.vr;if(q.y<cv.height+20)alive++;
+      cx.save();cx.translate(q.x,q.y);cx.rotate(q.r);cx.scale(q.s,q.s);cx.fillStyle=q.c;
+      if(q.k===0){cx.beginPath();cx.moveTo(0,7);cx.bezierCurveTo(-14,-3,-9,-13,0,-6);cx.bezierCurveTo(9,-13,14,-3,0,7);cx.fill()}
+      else if(q.k===1){cx.beginPath();cx.ellipse(0,0,7,3.5,0,0,6.283);cx.fill()}
+      else cx.fillRect(-3,-3,6,6);
+      cx.restore();
+    });
+    if(alive&&t<endT)raf=requestAnimationFrame(frame);else cx.clearRect(0,0,cv.width,cv.height);
+  }
+  function stopConfetti(){cancelAnimationFrame(raf);cx.clearRect(0,0,cv.width,cv.height)}
+
+  go('s-intro');playIntro();
+})();
+</script>
+
+</body></html>
